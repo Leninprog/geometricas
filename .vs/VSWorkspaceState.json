@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\main",
+    "\\src\\main\\java",
+    "\\src\\main\\java\\com",
+    "\\src\\main\\java\\com\\figuras",
+    "\\src\\main\\java\\com\\figuras\\geometricas",
+    "\\src\\main\\java\\com\\figuras\\geometricas\\Controller",
+    "\\src\\main\\java\\com\\figuras\\geometricas\\Services"
+  ],
+  "PreviewInSolutionExplorer": false
+}

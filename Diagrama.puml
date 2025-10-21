@@ -1,0 +1,83 @@
+@startuml
+title Diagrama de Clases Completo - Proyecto Figuras Geométricas
+
+' Paquetes para organización visual
+package "Model" {
+    interface Figura {
+        +double calcularArea()
+        +double calcularPerimetro()
+    }
+
+    class Circulo {
+        -double radio
+        +Circulo(double radio)
+        +double calcularArea()
+        +double calcularPerimetro()
+    }
+
+    class Cuadrado {
+        -double lado
+        +Cuadrado(double lado)
+        +double calcularArea()
+        +double calcularPerimetro()
+    }
+
+    class Rectangulo {
+        -double base
+        -double altura
+        +Rectangulo(double base, double altura)
+        +double calcularArea()
+        +double calcularPerimetro()
+    }
+
+    class Triangulo {
+        -double lado
+        +Triangulo(double lado)
+        +double calcularArea()
+        +double calcularPerimetro()
+    }
+
+    Figura <|.. Circulo
+    Figura <|.. Cuadrado
+    Figura <|.. Rectangulo
+    Figura <|.. Triangulo
+}
+
+package "Services" {
+    class FiguraScriptService {
+        +Object ejecutarScript(String nombreClase, String scriptCodigo, double... parametros)
+    }
+}
+
+package "Controller" {
+    class ScriptController {
+        +Object ejecutarScriptPorUrl(String nombre, String codigo, double[] parametros)
+        +Object ejecutarScriptPost(ScriptRequest request)
+    }
+
+    class ScriptRequest {
+        -String nombre
+        -String codigo
+        -double[] parametros
+        +String getNombre()
+        +void setNombre(String nombre)
+        +String getCodigo()
+        +void setCodigo(String codigo)
+        +double[] getParametros()
+        +void setParametros(double[] parametros)
+    }
+}
+
+package "Main" {
+    class FigurasGeometricasApplication {
+        +static void main(String[] args)
+    }
+}
+
+' Relaciones
+ScriptController --> FiguraScriptService : usa >
+ScriptController --> ScriptRequest : recibe/usa >
+FiguraScriptService ..> Model : instancia >
+FigurasGeometricasApplication ..> ScriptController : inicia >
+
+@enduml
